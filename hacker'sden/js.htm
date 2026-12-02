@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <p id="jathin"></p>
+    <p id="numbers"></p>
+    <p id="numbo"></p>
+    <script>
+        console.log("Javascript  started");
+        const names = ["jay", "abhi", "ajay", "king", "jaying"];
+        let name = names.length;
+        let text = "";
+        for (let i = 0; i < name; i++) {
+            text += names[i] + "<br>";
+        }
+        console.log(text);
+        document.getElementById("jathin").innerHTML = text;
+
+        console.log("Javascript ended");
+    </script>
+    <script>
+        const jerseynumbers = ["18", "17", "5"];
+        let numbers = jerseynumbers.length;
+        let nums = "";
+
+        for (let i = 0; i < numbers; i++) {
+            nums += jerseynumbers[i] + "<br>";
+        }
+        document.getElementById("numbers").innerHTML = nums;
+
+        let numbo = "";
+        let i = 0;
+        do {
+            numbo += "<br>the number is" + i;
+            i++;
+        }
+        while (i < 10);
+        document.getElementById("numbo").innerHTML = numbo;
+
+    </script>
+</body>
+
+</html>

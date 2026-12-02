@@ -1,0 +1,312 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap');
+@property --startColor{
+ syntax: "<colour>";
+ initial-value: palevioletred;
+ inherits: false;
+}
+@property --endColor{
+    syntax: "<colour>";
+    initial-value: black;
+    inherits: false;
+}
+body {
+    margin: 0;
+    background: #050608;
+}
+
+#hd-rain {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+.site-content {
+    position: relative;
+    z-index: 1;
+}
+body {
+    background: linear-gradient(var(--startColor), var(--endColor));
+    animation: gradient 3s linear infinite  ;
+    text-shadow: 2px  palevioletred ;
+    box-shadow: 0 0 0 cyan;
+    color: rgb(255, 0, 128);
+    font-family: 'Orbitron',
+    sans-serif; 
+}
+@keyframes gradient{
+    0%,
+100% {
+    --startColor: palevioletred;
+    --endColor: black;
+}
+ 50% {
+    --startColor: crimson;
+    --endColor: rgb(54, 3, 40);
+  }
+}
+h1{
+
+    text-shadow:2px 5px palevioletred;
+    color: black;
+    border: 15px 4px;
+    border-radius: 15px;
+    border: 10px solid transparent;
+    border-image:url("Night\ City.jpg") 30% stretch ;
+    text-align: center;
+    padding: 15px;
+    margin: 15px;
+    box-shadow: 0 0 15px #00F5FF;
+}
+.navbox {
+   
+    color: aliceblue;
+    font-family: 'Orbitron',
+    sans-serif;
+    padding: 15px;
+    margin: 15px;
+    box-shadow:0 0 20px #00F5FF;
+    width: fit-content;
+    border-radius: 28px;
+    position: sticky;
+    width: 100%;
+    z-index: 100;
+    
+    
+}
+a:hover {
+  color: hotpink;
+  font-size: large;
+  font-family: fantasy;}
+h2, h3 {
+   
+    text-shadow: 2px palevioletred;
+    text-align: left;
+}
+h2:hover{
+    background-color: black;
+    font-family: fantasy;
+
+}
+
+.home {
+    border: 5px dashed palevioletred;
+    padding: 15px 20px;
+    margin: 20px;
+    
+}
+.p1 {
+    position: absolute;
+    background-image: url("cyber.jpg");
+    color: black;
+    width: 100%;
+    opacity: 0.5;
+    background-repeat: no-repeat;
+    overflow-wrap: normal;
+background-size: cover;
+    text-shadow: 5% black;}
+    
+   
+section:hover .p1{
+    opacity: 1;
+}
+.p2 {
+    display: none;
+    
+    background-image: radial-gradient(red 5%, palevioletred 70%, orange 10%);
+    padding: 20px;
+    color: black;
+    transform:   perspective(2000px) rotateX(45deg);
+}
+section:hover .p2{
+    display: block;
+    
+}
+.container{
+    width: 25rem;
+    height: 25rem;
+    border: 2px solid palevioletred;
+    perspective: 600px;
+}
+.card{
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition: transform 1s;
+    transform-style: preserve-3d;
+}
+.face{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    text-align: end;
+}
+.front{
+    background-color: transparent;
+}
+.back{
+    background-color: transparent;
+    transform: rotateY(180deg);
+}
+.container:hover .card {
+    transform: rotateY(180deg);
+}
+
+
+
+.cube-container {
+    width: 220px;
+    height: 220px;
+    margin: 100px auto;
+    perspective: 600px;
+}
+
+.cube {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    animation: cubeSpin 12s linear infinite;
+}
+
+.cube-face {
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    overflow: hidden;
+    border: 2px solid #00F5FF;
+    background: #080B12;
+    box-shadow: 0 0 15px #00F5FF;
+}
+
+.cube-face img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.cube-front {
+    transform:rotateX(0deg) translateZ(110px);
+}
+
+.cube-back {
+    transform: rotateY(180deg) translateZ(110px);
+}
+
+.cube-right {
+    transform: rotateY(90deg) translateZ(110px);
+}
+
+.cube-left {
+    transform: rotateY(-90deg) translateZ(110px);
+}
+
+.cube-top {
+    transform: rotateX(90deg) translateZ(110px);
+}
+
+.cube-bottom {
+    transform: rotateX(-90deg) translateZ(110px);
+}
+.cube:hover{
+    animation-play-state: paused;
+}
+
+
+@keyframes cubeSpin {
+    from {
+        transform: rotateX(0deg) rotateY(0deg);
+    }
+
+    to {
+        transform: rotateX(360deg) rotateY(360deg);
+    }
+}
+
+.gallery{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    padding: 0 15px;
+    grid-template-columns: repeat(2, 1fr);
+}
+.gallery-item{
+    position: relative;
+    width: calc(25% - 20px);
+    height: auto;
+    border: 2px solid palevioletred;
+    box-shadow: 5px 2px 3px palevioletred;
+    margin: 10px;
+    transition: transform 0.5s;
+    cursor: pointer;
+    max-width: 100%;
+    max-height: 100%;
+}
+.gallery-item:hover{
+    transform: scale(1.2);
+}
+.modal{
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    width: 90%;
+    height: 90%;
+    justify-content: center;
+    top: 0;
+    left: 0;
+    align-items: center;
+    transition: opacity 0.5s ease;
+}
+.modal-content{
+    position: relative;
+     max-width: 90%;
+   max-height: 90%;
+    border:crimson solid 2px;
+    border-radius: 20%;
+    overflow: hidden;
+    animation: zoomIn 0.5s;
+}
+@keyframes zoomIn{
+    from {transform: scale(0.6);}
+    to {transform: scale(1.1);}
+}
+.modal.show{
+    display: flex;
+    opacity: 1;
+}
+.close{
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    color: palevioletred;
+    font-weight: 300;
+    font-family: cursive;
+    transition: transform 0.3s;
+    cursor: pointer;
+}
+.caption{
+    position: absolute;
+    bottom: 15px;
+    width: 100%;
+    text-align: center;
+    color: #00F5FF;
+    font-size: 20px;
+}
+@media screen and (max-width: 746px){
+    .gallery-item{
+        width: calc(50% - 20px);
+    }
+    
+}
+@media screen and (max-width: 480px) {
+    .gallery-item{
+        width: calc(100% - 20px);
+    }
+    
+}
